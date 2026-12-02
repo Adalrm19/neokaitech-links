@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NeoKai Tech</title>
+  <meta name="description" content="NeoKai Tech · Los Mochis, Sinaloa. Cotiza por WhatsApp y síguenos como @neokaitech.">
+  <meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0A10" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NeoKai Tech · Tu equipo, como nuevo y mejorado.">
+  <meta property="og:description" content="Celulares · Mantenimiento PC · Armado PC — Los Mochis, Sin. Cotiza por WhatsApp.">
+  <meta property="og:url" content="https://neokaitech.com/">
+  <meta property="og:image" content="https://neokaitech.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="canonical" href="https://neokaitech.com/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Tokens · Manual de marca V2 Clean ───────────────────────── */
+    :root {
+      --papel: #F2F0EA;
+      --superficie: #FFFFFF;
+      --arena: #E7E4DB;
+      --tinta: #0B0A10;
+      --tinta-suave: #5A5668;
+      --kai-cyan: #00687F;
+      --cyan-senal: #2EE6FF;
+
+      --bg: var(--papel);
+      --fg: var(--tinta);
+      --fg-soft: var(--tinta-suave);
+      --accent: var(--kai-cyan);
+      --line: rgba(11, 10, 16, .14);
+      --hover: var(--arena);
+      --ghost: rgba(11, 10, 16, .04);
+      --cta-bg: var(--tinta);
+      --cta-fg: var(--papel);
+      --cta-accent: var(--cyan-senal);
+
+      --f-title: "Chakra Petch", system-ui, sans-serif;
+      --f-text: "IBM Plex Sans", system-ui, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: var(--tinta);
+        --fg: var(--papel);
+        --fg-soft: #9C98A8;
+        --accent: var(--cyan-senal);
+        --line: rgba(242, 240, 234, .14);
+        --hover: #16141D;
+        --ghost: rgba(242, 240, 234, .045);
+        --cta-bg: var(--cyan-senal);
+        --cta-fg: var(--tinta);
+        --cta-accent: var(--tinta);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: var(--tinta);
+      --fg: var(--papel);
+      --fg-soft: #9C98A8;
+      --accent: var(--cyan-senal);
+      --line: rgba(242, 240, 234, .14);
+      --hover: #16141D;
+      --ghost: rgba(242, 240, 234, .045);
+      --cta-bg: var(--cyan-senal);
+      --cta-fg: var(--tinta);
+      --cta-accent: var(--tinta);
+      color-scheme: dark;
+    }
+
+    /* ── Base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--fg);
+      font: 400 16px/1.5 var(--f-text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .mono {
+      font-family: var(--f-mono);
+      font-size: 11.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+    }
+
+    /* Runa: un PNG usado como máscara, toma el color del texto */
+    .rune {
+      display: inline-block;
+      aspect-ratio: 428 / 900;
+      background: currentColor;
+      -webkit-mask: url("assets/rune.png") center / contain no-repeat;
+              mask: url("assets/rune.png") center / contain no-repeat;
+    }
+
+    /* Runa gigante de fondo, como en los banners */
+    .ghost-rune {
+      position: fixed;
+      z-index: 0;
+      top: 50%;
+      right: -14vh;
+      height: 118vh;
+      transform: translateY(-50%) rotate(4deg);
+      color: var(--ghost);
+      pointer-events: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: max(40px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+    }
+
+    /* ── Firma ────────────────────────────────────────────────────── */
+    .firma {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .firma .rune { height: 58px; }
+    .word {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--f-title);
+      line-height: 1;
+    }
+    .word b {
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: .01em;
+    }
+    .word b i { font-style: normal; color: var(--accent); }
+    .word span {
+      font-weight: 500;
+      font-size: 17px;
+      letter-spacing: .42em;
+      color: var(--accent);
+    }
+    .loc { margin: 16px 0 0; }
+
+    /* ── CTA WhatsApp ─────────────────────────────────────────────── */
+    .cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 44px;
+      padding: 18px 20px;
+      border-radius: 6px;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -14px rgba(11,10,16,.55); }
+    .cta:active { transform: translateY(0); }
+    .cta-dot {
+      flex: none;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--cta-accent);
+      box-shadow: 0 0 0 0 var(--cta-accent);
+      animation: pulse 2.4s ease-out infinite;
+    }
+    .cta-text { flex: 1; min-width: 0; }
+    .cta-text strong {
+      display: block;
+      font: 600 19px/1.15 var(--f-title);
+    }
+    .cta-text small {
+      display: block;
+      margin-top: 4px;
+      font: 400 12px/1 var(--f-mono);
+      letter-spacing: .08em;
+      opacity: .72;
+    }
+    .cta .arrow { font: 500 20px/1 var(--f-mono); transition: transform .18s ease; }
+    .cta:hover .arrow { transform: translateX(4px); }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cta-accent) 60%, transparent); }
+      70%  { box-shadow: 0 0 0 10px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    /* ── Listas ───────────────────────────────────────────────────── */
+    section { margin-top: 40px; }
+    .label { margin: 0 0 6px; }
+
+    .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .rows li { border-bottom: 1px solid var(--line); }
+    .row {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 64px;
+      padding: 12px 10px 12px 4px;
+      margin: 0 -10px 0 -4px;
+      border-radius: 4px;
+      transition: background-color .15s ease;
+    }
+    .row:hover { background: var(--hover); }
+    .num {
+      font: 500 12px/1 var(--f-mono);
+      letter-spacing: .06em;
+      color: var(--accent);
+    }
+    .row-title {
+      display: block;
+      font: 600 18px/1.2 var(--f-title);
+    }
+    .row-desc {
+      display: block;
+      margin-top: 2px;
+      font-size: 13.5px;
+      color: var(--fg-soft);
+    }
+    .go {
+      font: 500 16px/1 var(--f-mono);
+      color: var(--fg-soft);
+      transition: transform .15s ease, color .15s ease;
+    }
+    .row:hover .go { transform: translateX(3px); color: var(--accent); }
+
+    /* Redes: anillo del color de cada red, como los avatares */
+    .ring {
+      width: 18px; height: 18px;
+      margin-left: 2px;
+      border-radius: 50%;
+      border: 2px solid var(--c);
+      position: relative;
+    }
+    .ring::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--c);
+      transform: scale(0);
+      transition: transform .18s ease;
+    }
+    .row:hover .ring::after { transform: scale(1); }
+    .ring.tiktok { border-color: #FE2C55; box-shadow: -2px -1px 0 -0.5px #25F4EE; }
+    .ring.x { --c: var(--fg); }
+    .handle {
+      font: 400 12px/1 var(--f-mono);
+      letter-spacing: .04em;
+      color: var(--fg-soft);
+      margin-right: 6px;
+    }
+    .social .row { grid-template-columns: 34px 1fr auto auto; min-height: 56px; }
+    .social .row-title { font-size: 17px; }
+
+    /* ── Pie ──────────────────────────────────────────────────────── */
+    footer { margin-top: 56px; }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .sello {
+      display: grid;
+      place-items: center;
+      width: 30px; height: 30px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--bg);
+      font: 700 16px/1 "Noto Sans JP", "Yu Gothic", "Hiragino Sans", sans-serif;
+    }
+    .ruler {
+      height: 14px;
+      margin-top: 18px;
+      background:
+        repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 50px) bottom / 100% 14px no-repeat,
+        repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10px) bottom / 100% 7px no-repeat;
+    }
+
+    /* ── Entrada ──────────────────────────────────────────────────── */
+    .in { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .in, .cta-dot { animation: none; }
+      .cta, .row, .go, .arrow, .ring::after { transition: none; }
+    }
+
+    @media (max-width: 380px) {
+      .word b { font-size: 29px; }
+      .word span { font-size: 15px; letter-spacing: .36em; }
+      .firma .rune { height: 50px; }
+      .handle { display: none; }
+    }
+    @media (min-width: 720px) {
+      .wrap { padding-top: 72px; }
+      .ghost-rune { right: 6vw; }
+    }
+  </style>
+</head>
+<body>
+  <span class="rune ghost-rune" aria-hidden="true"></span>
+
+  <main class="wrap">
+    <header class="in" style="--i:0">
+      <div class="firma" role="img" aria-label="NeoKai Tech">
+        <span class="rune" aria-hidden="true"></span>
+        <span class="word" aria-hidden="true"><b>NEOKA<i>I</i></b><span>TECH</span></span>
+      </div>
+      <p class="loc mono">Los Mochis, Sin. — 25°47′N · 108°59′O</p>
+    </header>
+
+    <a class="cta in" style="--i:1"
+       href="https://wa.me/526681696955?text=Hola%20NeoKai%20Tech%2C%20quiero%20cotizar%20una%20reparaci%C3%B3n."
+       target="_blank" rel="noopener">
+      <span class="cta-dot" aria-hidden="true"></span>
+      <span class="cta-text">
+        <strong>Cotiza por WhatsApp</strong>
+        <small>+52 668 169 6955</small>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <section class="social in" style="--i:2" aria-labelledby="t-redes">
+      <h2 id="t-redes" class="label mono">Redes · @neokaitech</h2>
+      <ul class="rows">
+        <li><a class="row" href="https://www.instagram.com/neokaitech" target="_blank" rel="noopener">
+          <span class="ring" style="--c:#E1306C"></span><span class="row-title">Instagram</span>
+          <span class="handle">@neokaitech</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a class="row" href="https://www.facebook.com/people/NeoKai-Tech/61595840139643/" target="_blank" rel="noopener">
+          <span class="ring" style="--c:#1877F2"></span><span class="row-title">Facebook</span>
+          <span class="handle">NeoKai Tech</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a class="row" href="https://www.tiktok.com/@neokaitech" target="_blank" rel="noopener">
+          <span class="ring tiktok" style="--c:#FE2C55"></span><span class="row-title">TikTok</span>
+          <span class="handle">@neokaitech</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a class="row" href="https://www.youtube.com/@neokaitech" target="_blank" rel="noopener">
+          <span class="ring" style="--c:#FF0000"></span><span class="row-title">YouTube</span>
+          <span class="handle">@neokaitech</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a class="row" href="https://www.twitch.tv/neokaitech" target="_blank" rel="noopener">
+          <span class="ring" style="--c:#9146FF"></span><span class="row-title">Twitch</span>
+          <span class="handle">/neokaitech</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a class="row" href="https://x.com/neokaitech" target="_blank" rel="noopener">
+          <span class="ring x"></span><span class="row-title">X</span>
+          <span class="handle">@neokaitech</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <!-- Discord: reemplaza el enlace por tu invitación permanente (discord.gg/XXXX) y descomenta.
+        <li><a class="row" href="https://discord.gg/XXXX" target="_blank" rel="noopener">
+          <span class="ring" style="--c:#5865F2"></span><span class="row-title">Discord</span>
+          <span class="handle">Comunidad</span><span class="go" aria-hidden="true">↗</span></a></li>
+        -->
+      </ul>
+    </section>
+
+    <footer class="in" style="--i:3">
+      <div class="foot">
+        <span class="mono">© <span id="y">2026</span> NeoKai Tech</span>
+        <span class="sello" aria-hidden="true">改</span>
+      </div>
+      <div class="ruler" aria-hidden="true"></div>
+    </footer>
+  </main>
+
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
